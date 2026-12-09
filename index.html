@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -72,214 +72,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Gowun+Batang:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
         rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-color: #fdfbf7;
-            --text-color: #4a4a4a;
-            --accent-color: #8e8e8e;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Gowun Batang', serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            text-align: center;
-        }
-
-        .container {
-            max-width: 800px;
-            padding: 2rem;
-            animation: fadeIn 2s ease-out;
-        }
-
-        .logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            letter-spacing: 0.1em;
-            color: #2c3e50;
-        }
-
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            margin-bottom: 4rem;
-            line-height: 1.6;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 3rem;
-            justify-content: center;
-        }
-
-        .nav-item {
-            text-decoration: none;
-            color: var(--text-color);
-            font-size: 1.1rem;
-            padding: 0.5rem 1rem;
-            border-bottom: 1px solid transparent;
-            transition: all 0.3s ease;
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .nav-item:hover {
-            border-bottom-color: var(--text-color);
-            transform: translateY(-2px);
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Sunlight effect */
-        .sunlight {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 60%);
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        /* Notice Modal */
-        .modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(253, 251, 247, 0.8);
-            backdrop-filter: blur(8px);
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal:not([hidden]) {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .notice-content {
-            background-color: #fff;
-            padding: 3rem;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(142, 142, 142, 0.15);
-            text-align: center;
-            position: relative;
-            max-width: 400px;
-            width: 90%;
-            border: 1px solid rgba(142, 142, 142, 0.1);
-            animation: slideUp 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-
-        .notice-body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .notice-icon {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .notice-text {
-            font-family: 'Gowun Batang', serif;
-            font-size: 1.1rem;
-            color: var(--text-color);
-            line-height: 1.6;
-            word-break: keep-all;
-            margin: 0;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #999;
-            transition: color 0.3s;
-        }
-
-        .close-btn:hover {
-            color: #333;
-        }
-
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .top-link {
-            position: absolute;
-            top: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            text-decoration: none;
-            font-size: 1.5rem;
-            opacity: 0.7;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            z-index: 10;
-        }
-
-        .top-link:hover {
-            opacity: 1;
-            transform: translateX(-50%) scale(1.1);
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/home.css?v=20261209-salon-1">
 <script src="assets/js/ga-engagement.js?v=20260618-engagement" defer></script>
     <meta property="og:image:secure_url" content="https://myoseon.kr/assets/images/social/myoseon-representative.png">
     <meta name="twitter:image:alt" content="Books, a camera and a watercolor in the Myoseon creative space">
@@ -288,26 +83,66 @@
 </head>
 
 <body>
-    <a href="https://archerlab.dev" class="top-link" target="_blank" rel="noopener noreferrer" title="ArcherLab">🏹</a>
-    <div class="sunlight"></div>
+    <div class="sunlight" aria-hidden="true"></div>
 
-    <div class="container">
-        <h1 class="logo">Myoseon</h1>
-        <p class="subtitle">따뜻한 햇살이 머무는 곳,<br>당신의 이야기를 담았습니다.</p>
+    <header class="site-bar">
+        <span class="site-brand">MYOSEON</span>
+        <a href="https://archerlab.dev" class="top-link" target="_blank" rel="noopener noreferrer">ArcherLab <span aria-hidden="true">↗</span></a>
+    </header>
 
-        <nav class="nav-links">
-            <a href="https://book.myoseon.kr" class="nav-item">Library</a>
-            <a href="https://art.myoseon.kr" class="nav-item">Art</a>
-            <a href="https://photo.myoseon.kr" class="nav-item">Photo</a>
+    <main class="salon">
+        <section class="salon-hero" aria-labelledby="salon-title">
+            <h1 class="logo" id="salon-title">Myoseon</h1>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="subtitle">따뜻한 햇살이 머무는 곳,<br>당신의 이야기를 담았습니다.</p>
+        </section>
+
+        <nav class="nav-links" aria-label="묘선 공간">
+            <a href="https://book.myoseon.kr" class="nav-item">
+                <figure class="plate-media">
+                    <img src="assets/images/myoseon-card-library.webp" alt="아침 햇살이 드는 리넨 노트와 만년필, 찻잔" width="960" height="720" fetchpriority="high">
+                </figure>
+                <div class="plate-caption">
+                    <div class="plate-titles">
+                        <span class="plate-en">Library</span>
+                        <span class="plate-ko">에세이 · 소설</span>
+                    </div>
+                    <span class="plate-arrow" aria-hidden="true">→</span>
+                </div>
+            </a>
+            <a href="https://art.myoseon.kr" class="nav-item">
+                <figure class="plate-media">
+                    <img src="assets/images/myoseon-card-art.webp" alt="코튼 수채화지와 붓, 물그릇이 놓인 화실 책상" width="960" height="720" decoding="async">
+                </figure>
+                <div class="plate-caption">
+                    <div class="plate-titles">
+                        <span class="plate-en">Art</span>
+                        <span class="plate-ko">그림</span>
+                    </div>
+                    <span class="plate-arrow" aria-hidden="true">→</span>
+                </div>
+            </a>
+            <a href="https://photo.myoseon.kr" class="nav-item">
+                <figure class="plate-media">
+                    <img src="assets/images/myoseon-card-photo.webp" alt="빈티지 필름 카메라와 인화 사진들이 놓인 석재 테이블" width="960" height="720" decoding="async">
+                </figure>
+                <div class="plate-caption">
+                    <div class="plate-titles">
+                        <span class="plate-en">Photo</span>
+                        <span class="plate-ko">사진</span>
+                    </div>
+                    <span class="plate-arrow" aria-hidden="true">→</span>
+                </div>
+            </a>
         </nav>
-    </div>
+    </main>
 
     <!-- Notice Modal -->
-    <div id="notice-modal" class="modal notice-modal" hidden>
+    <div id="notice-modal" class="modal notice-modal" role="dialog" aria-modal="true" aria-labelledby="notice-text" hidden>
         <div class="notice-content">
-            <button class="close-btn" onclick="closeNotice()">&times;</button>
+            <button type="button" class="close-btn" onclick="closeNotice()" aria-label="닫기">&times;</button>
             <div class="notice-body">
-                <div class="notice-icon">✨</div>
+                <div class="notice-rule" aria-hidden="true"></div>
                 <p id="notice-text" class="notice-text"></p>
             </div>
         </div>
