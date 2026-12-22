@@ -2,7 +2,7 @@
     const modal = document.getElementById('notice-modal');
     const textElement = document.getElementById('notice-text');
     
-    let message = "당신의 시선이 머물 곳을 준비하고 있어요.";
+    let message = "당신의 시선이 머물 곳을 준비하고 있습니다.";
     
     if (type === 'art') {
         message = "붓끝에 머문 이야기를 정리하고 있습니다.";
